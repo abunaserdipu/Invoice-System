@@ -34,6 +34,7 @@ class InvoiceTest
         $this->test_add_multiple_items();
         $this->test_save_and_load();
         $this->test_tax_calculation();
+        $this->test_pdf_generation();
 
         echo "\n" . str_repeat("=", 50) . "\n";
         echo "Tests Passed: " . $this->testsPassed . "\n";
@@ -195,6 +196,23 @@ class InvoiceTest
             $this->failures[] = $testName . ": " . $message;
         }
     }
+
+    private function test_pdf_generation()
+    {
+        $invoice = new Invoice("Acme Corporation");
+        $invoice->addItem("Widget A", 29.99, 5);
+        $invoice->addItem("Widget B", 45.50, 2);
+
+        $pdfGenerator = new PDFGenerator();
+        $pdfContent = $pdfGenerator->generatePDF($invoice);
+
+        $this->assert(
+            is_string($pdfContent) && strlen($pdfContent) > 100,
+            "test_pdf_generation",
+            "PDF generation failed or returned empty content"
+        );
+    }
+
 }
 
 // Don't auto-run if included by run_tests.php
