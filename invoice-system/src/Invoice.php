@@ -29,7 +29,14 @@ class Invoice
      */
     public function addItem($name, $price, $quantity)
     {
-        // No validation yet - add later?
+        if ($price < 0) {
+            throw new InvalidArgumentException("Price cannot be negative");
+        }
+
+        if ($quantity <= 0) {
+            throw new InvalidArgumentException("Quantity must be greater than zero");
+        }
+
         $this->items[] = [
             'name' => $name,
             'price' => $price,
