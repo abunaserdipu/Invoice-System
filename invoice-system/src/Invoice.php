@@ -36,13 +36,11 @@ class Invoice {
 
     /**
      * Calculate total
-     * BUG: This doesn't match up with addItem() - need to fix
      */
     public function getTotal() {
         $total = 0;
         foreach ($this->items as $item) {
-            // Accessing 'quantity' but we stored it as 'qty'!
-            $total += $item['price'] * $item['quantity'];
+            $total += $item['price'] * $item['qty'];
         }
         return $total - $this->discount;
     }
